@@ -1,0 +1,23 @@
+﻿** Highlights
+     Tables that will be recreated with data migrated
+       None
+     Clustered indexes that will be dropped
+       None
+     Clustered indexes that will be created
+       None
+     Possible data issues
+       None
+
+** User actions
+     Create
+       [dbo].[Posts] (Table)
+       [dbo].[Users] (Table)
+       Default Constraint: unnamed constraint on [dbo].[Posts] (Default Constraint)
+       [dbo].[FK_Posts_Users] (Foreign Key)
+       [dbo].[spPosts_Detail] (Procedure)
+       [dbo].[spPosts_Insert] (Procedure)
+       [dbo].[spPosts_List] (Procedure)
+       [dbo].[spUsers_Authenticate] (Procedure)
+       [dbo].[spUsers_Register] (Procedure)
+
+** Supporting actions

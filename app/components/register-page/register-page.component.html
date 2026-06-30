@@ -1,0 +1,55 @@
+<div>
+  <h2>Register</h2>
+
+  <div *ngIf="isSignUpFailed">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="isSuccessful">
+    <p>Registration successful! Redirecting to login...</p>
+  </div>
+
+  <form *ngIf="!isSuccessful" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="username">Username</label>
+      <input type="text"
+             id="username"
+             [(ngModel)]="form.username"
+             name="username"
+             required>
+    </div>
+
+    <div>
+      <label for="firstName">First Name</label>
+      <input type="text"
+             id="firstName"
+             [(ngModel)]="form.firstName"
+             name="firstName"
+             required>
+    </div>
+
+    <div>
+      <label for="lastName">Last Name</label>
+      <input type="text"
+             id="lastName"
+             [(ngModel)]="form.lastName"
+             name="lastName"
+             required>
+    </div>
+
+    <div>
+      <label for="password">Password</label>
+      <input type="password"
+             id="password"
+             [(ngModel)]="form.password"
+             name="password"
+             required>
+    </div>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <div *ngIf="!isSuccessful">
+    <p>Already have an account? <a routerLink="/login">Login here</a></p>
+  </div>
+</div>

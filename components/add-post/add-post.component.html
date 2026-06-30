@@ -1,0 +1,56 @@
+<div>
+  <h2>Add New Post</h2>
+
+  <div *ngIf="isSubmitting">
+    <p>Adding your post...</p>
+  </div>
+
+  <div *ngIf="errorMessage">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="successMessage">
+    <p>{{ successMessage }}</p>
+    <p>Redirecting to home page...</p>
+  </div>
+
+  <div *ngIf="!successMessage">
+    <form (ngSubmit)="onSubmit()" #postForm="ngForm">
+      <div>
+        <label for="title">Title</label>
+        <input type="text"
+               id="title"
+               placeholder="Enter your post title"
+               [(ngModel)]="post.title"
+               name="title"
+               required
+               #title="ngModel">
+        <div *ngIf="title.invalid && title.touched">
+          Title is required
+        </div>
+      </div>
+
+      <div>
+        <label for="content">Content</label>
+        <textarea id="content"
+                  rows="10"
+                  placeholder="Write your post content here..."
+                  [(ngModel)]="post.content"
+                  name="content"
+                  required
+                  #content="ngModel"></textarea>
+        <div *ngIf="content.invalid && content.touched">
+          Content is required
+        </div>
+      </div>
+
+      <div>
+        <button type="submit" [disabled]="postForm.invalid || isSubmitting">
+          {{ isSubmitting ? 'Adding Post...' : 'Publish Post' }}
+        </button>
+
+        <a routerLink="/">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

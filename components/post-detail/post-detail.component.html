@@ -1,0 +1,35 @@
+
+
+<!-- Loading -->
+<div *ngIf="loading">
+  <p>Loading post...</p>
+</div>
+
+<!-- Error -->
+<div *ngIf="error">
+  <p style="color: red;">{{ error }}</p>
+</div>
+
+<!-- Post Details -->
+<div *ngIf="!loading && post">
+  <div style="border: 2px solid; padding: 20px; margin: 20px 0; border-radius: 8px;">
+    <h2 style="color: black; margin-top: 0;">{{ post.title }}</h2>
+    <div style="color: black; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ddd;">
+      <span><strong>Author:</strong> {{ post.author }}</span>
+      <span style="margin-left: 20px;"><strong>Date:</strong> {{ post.datePosted | date:'fullDate' }}</span>
+    </div>
+    <div style="white-space: pre-wrap; line-height: 1.6; font-size: 16px;">
+      {{ post.content }}
+    </div>
+  </div>
+  <div>
+    <button (click)="goBack()" style="padding: 10px 20px; cursor: pointer; color: black; border: none; border-radius: 5px;">
+      ← Back to all posts
+    </button>
+  </div>
+</div>
+
+<!-- No post -->
+<div *ngIf="!loading && !post && !error">
+  <p>No post found</p>
+</div>
